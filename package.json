@@ -1,0 +1,21 @@
+{
+  "name": "kept-samples",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Unofficial sample: small TypeScript client stub and partial OpenAPI draft for Kept's public reads",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"test/*.test.ts\"",
+    "lint:openapi": "npx @redocly/cli lint openapi/kept-partial.yaml",
+    "check": "npm run typecheck && npm test && npm run lint:openapi"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}

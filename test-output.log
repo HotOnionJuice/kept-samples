@@ -1,0 +1,24 @@
+
+> kept-samples@0.1.0 test
+> node --test "test/*.test.ts"
+
+✔ listJobs returns the jobs array from {jobs: [...]} (24.885882ms)
+✔ listJobs puts the category filter in the URL (0.631972ms)
+✔ getJob requests /api/v1/jobs/{id} and unwraps {job} (0.423926ms)
+✔ getJob also accepts a bare job object (1.096555ms)
+✔ identityChallenge sends the address and returns the statement (0.506195ms)
+✔ 400 JSON error becomes KeptError with status and message (0.70585ms)
+✔ 404 JSON error becomes KeptError (0.424371ms)
+✔ non-JSON error body still gives a KeptError with the status (0.446591ms)
+✔ empty error body falls back to a status based message (0.419127ms)
+✔ no Authorization header without an API key (0.511126ms)
+✔ bearer header is sent when an API key is given (0.386954ms)
+✔ custom baseUrl is used and trailing slash is trimmed (0.285633ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 139.97616
