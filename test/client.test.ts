@@ -75,7 +75,7 @@ test("identityChallenge sends the address and returns the statement", async () =
     JSON.stringify({ statement: "Kept identity binding\nexample", expires_at: 123 }),
   );
   const client = new KeptClient({ fetch: fetchMock });
-  const addr = "0x0000000000000000000000000000000000000000";
+  const addr = "YOUR_ADDRESS";
   const ch = await client.identityChallenge(addr);
   assert.equal(ch.statement, "Kept identity binding\nexample");
   assert.equal(
@@ -139,4 +139,13 @@ test("custom baseUrl is used and trailing slash is trimmed", async () => {
   const { calls, fetchMock } = mock(200, JSON.stringify({ jobs: [] }));
   await new KeptClient({ fetch: fetchMock, baseUrl: "http://localhost:9999/" }).listJobs();
   assert.equal(calls[0]?.url, "http://localhost:9999/api/v1/jobs");
+});
+
+test("empty string error field is preserved as the message", async () => {
+  const { fetchMock } = mock(400, JSON.stringify({ error: "" }));
+  const client = new KeptClient({ fetch: fetchMock });
+  await assert.rejects(
+    client.identityChallenge("nope"),
+    (e: unknown) => e instanceof KeptError && e.status === 400 && e.message === "",
+  );
 });

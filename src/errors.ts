@@ -22,7 +22,7 @@ export async function errorFromResponse(res: Response): Promise<KeptError> {
     const body: unknown = JSON.parse(text);
     if (body && typeof body === "object" && "error" in body) {
       const msg = (body as { error: unknown }).error;
-      if (typeof msg === "string" && msg) return new KeptError(res.status, msg);
+      if (typeof msg === "string") return new KeptError(res.status, msg);
     }
   } catch {
     // not JSON, fall through

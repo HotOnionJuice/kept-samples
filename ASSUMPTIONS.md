@@ -38,3 +38,18 @@ these against the live API before relying on them.
 11. **Address validation.** The client does not validate addresses. The server
     decides.
 12. **Base URL.** `https://kept.works`, from the guide's links, overridable.
+13. **Required job fields.** The guide says every job carries `proposal_count`,
+    `funding` and `hiring`, and shows `acceptance_criteria` as possibly null,
+    so only those four are `required`. All other job fields (`id`, `category`,
+    `title`, `description`, `criteria_weights`, `budget_minor`, `currency`,
+    `deadline`, `state`, `created_at`, `settlement`, `human_verified_only`)
+    appear in the one sample but are not established as always present, so
+    they are optional in the spec and in `src/types.ts`.
+14. **Provider stats types.** The guide only names `settled`, `terms_met_bps`,
+    `disputed` and `disputes_upheld`. Chosen: integer or null for each, in the
+    spec (`terms_met_bps` is nullable, as it may be undefined with no settled
+    work).
+15. **Address format.** The `address` query parameter is a plain string. No hex
+    pattern or length constraint is applied, because the guide gives none.
+    Examples use the placeholder `YOUR_ADDRESS`.
+

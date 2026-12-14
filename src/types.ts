@@ -8,20 +8,20 @@ export interface IdentityChallenge {
 }
 
 export interface Job {
-  id: string;
-  category: string;
-  title: string;
-  description: string;
+  id?: string;
+  category?: string;
+  title?: string;
+  description?: string;
   /** null means the job is waiting for a provider to propose terms. */
   acceptance_criteria: string[] | null;
-  criteria_weights: number[] | null;
-  budget_minor: number;
-  currency: string;
-  deadline: string | null;
-  state: string;
-  created_at: string;
-  settlement: string | null;
-  human_verified_only: boolean;
+  criteria_weights?: number[] | null;
+  budget_minor?: number;
+  currency?: string;
+  deadline?: string | null;
+  state?: string;
+  created_at?: string;
+  settlement?: string | null;
+  human_verified_only?: boolean;
   proposal_count: number;
   funding: "escrow_at_accept";
   hiring: "one_of_one";

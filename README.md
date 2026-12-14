@@ -11,7 +11,7 @@ and one public job object. If the guide and this repo disagree, the guide wins.
   `listJobs({ category? })` and `getJob(id)`. Non-2xx responses throw a
   `KeptError` with the HTTP `status` and the message from the `{"error": "..."}`
   body, or a fallback message when the body is not JSON.
-- `test/client.test.ts`: 12 tests with `node:test` and a mocked `fetch`. They
+- `test/client.test.ts`: 13 tests with `node:test` and a mocked `fetch`. They
   never touch the network.
 - `openapi/kept-partial.yaml`: an OpenAPI 3.1 draft of four public reads:
   `GET /api/v1/identity/challenge`, `GET /api/v1/jobs`, `GET /api/v1/jobs/{id}`

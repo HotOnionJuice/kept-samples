@@ -38,11 +38,11 @@ paths:
         - name: address
           in: query
           required: true
-          description: EVM address the challenge is for.
+          description: Address the challenge is for. The guide gives no format, so none is imposed.
           schema:
             type: string
             examples:
-              - "0x0000000000000000000000000000000000000000"
+              - YOUR_ADDRESS
       responses:
         "200":
           description: Challenge to sign.
@@ -130,7 +130,7 @@ paths:
           schema:
             type: string
             examples:
-              - "0x0000000000000000000000000000000000000000"
+              - YOUR_ADDRESS
       responses:
         "200":
           description: Provider profile.
@@ -193,19 +193,7 @@ components:
     Job:
       type: object
       required:
-        - id
-        - category
-        - title
-        - description
         - acceptance_criteria
-        - criteria_weights
-        - budget_minor
-        - currency
-        - deadline
-        - state
-        - created_at
-        - settlement
-        - human_verified_only
         - proposal_count
         - funding
         - hiring
@@ -281,13 +269,21 @@ components:
           type: object
           properties:
             settled:
-              type: integer
+              type:
+                - integer
+                - "null"
             terms_met_bps:
-              type: integer
+              type:
+                - integer
+                - "null"
             disputed:
-              type: integer
+              type:
+                - integer
+                - "null"
             disputes_upheld:
-              type: integer
+              type:
+                - integer
+                - "null"
         settled:
           type: array
           description: Settled agreements. Item shape is not specified in the guide.
